@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1st Rate Luxury Parlor - Complete Management System</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6d28d9;
+            --primary-dark: #5b21b6;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Token Screen Styles */
+        .token-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .token-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .token-logo {
+            font-size: 3rem;
+            color: #6d28d9;
+            margin-bottom: 20px;
+        }
+
+        .token-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .token-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .token-form {
+            margin-bottom: 30px;
+        }
+
+        .token-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .token-input:focus {
+            outline: none;
+            border-color: #6d28d9;
+            box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+        }
+
+        .token-btn {
+            background: #6d28d9;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .token-btn:hover {
+            background: #5b21b6;
+            transform: translateY(-2px);
+        }
+
+        .token-error {
+            color: #ef4444;
+            margin-top: 15px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        .token-info {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .token-info h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .token-info ul {
+            padding-left: 20px;
+            color: #666;
+        }
+
+        .token-info li {
+            margin-bottom: 8px;
+        }
+
+        .token-footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            font-weight: 600;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+        }
+
+        /* Table Styles */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .table th {
+            background: var(--light-gray);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #ddd;
+        }
+
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .table tr:hover {
+            background: rgba(109, 40, 217, 0.05);
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: var(--warning);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: var(--secondary);
+            color: #1e40af;
+        }
+
+        /* Login Screen */
+        .login-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .login-card {
+            text-align: center;
+        }
+
+        .login-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: block;
+        }
+
+        .tab-content.d-none {
+            display: none;
+        }
+
+        /* Service/Product Cards */
+        .service-grid, .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .service-card, .product-card {
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .service-card:hover, .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .service-card.selected, .product-card.selected {
+            border-color: var(--primary);
+            background: rgba(109, 40, 217, 0.05);
+        }
+
+        .service-name, .product-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .service-price, .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .service-category, .product-category {
+            font-size: 0.9rem;
+            color: var(--gray);
+            padding: 3px 10px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--success);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stock-low {
+            background: var(--warning);
+        }
+
+        .stock-out {
+            background: var(--danger);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Receipt Styles */
+        .receipt {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 15px;
+        }
+
+        .receipt-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .receipt-number {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .receipt-body {
+            margin-bottom: 20px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--light-gray);
+        }
+
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid var(--dark);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .service-grid, .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .token-container {
+                padding: 20px;
+            }
+            
+            .token-title {
+                font-size: 1.5rem;
+            }
+            
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-primary { color: var(--primary); }
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 10px; }
+        .mb-2 { margin-bottom: 20px; }
+        .mb-3 { margin-bottom: 30px; }
+        .mt-0 { margin-top: 0; }
+        .mt-1 { margin-top: 10px; }
+        .mt-2 { margin-top: 20px; }
+        .mt-3 { margin-top: 30px; }
+        .ml-1 { margin-left: 10px; }
+        .ml-2 { margin-left: 20px; }
+        .d-none { display: none !important; }
+        .d-flex { display: flex; }
+        .d-block { display: block; }
+        .flex-column { flex-direction: column; }
+        .align-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-1 { gap: 10px; }
+        .gap-2 { gap: 20px; }
+        .gap-3 { gap: 30px; }
+        .w-100 { width: 100%; }
+
+        /* Custom Icons */
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border-left-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Token Authentication Screen -->
+    <div id="tokenScreen" class="token-screen">
+        <div class="token-container">
+            <div class="token-logo">
+                <i class="fas fa-spa"></i>
+            </div>
+            <h1 class="token-title">1st Rate Luxury Parlor</h1>
+            <p class="token-subtitle">Complete Salon Management System</p>
+            
+            <div class="token-form">
+                <input type="password" id="accessToken" class="token-input" placeholder="Enter Access Token" autocomplete="off">
+                <button id="tokenSubmit" class="token-btn">Access System</button>
+                <div id="tokenError" class="token-error"></div>
+            </div>
+            
+            <div class="token-info">
+                <h4>About This System:</h4>
+                <ul>
+                    <li>Complete salon management solution</li>
+                    <li>Service and product sales tracking</li>
+                    <li>Customer database management</li>
+                    <li>Worker commission and loan system</li>
+                    <li>Email integration for receipts</li>
+                </ul>
+                <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">
+                    For access, contact the system administrator for your token.
+                </p>
+            </div>
+            
+            <div class="token-footer">
+                <p>Version 2.0 | Secured Access System</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main System Container (Hidden until token verified) -->
+    <div id="mainSystem" class="d-none">
+        <div class="container">
+            <!-- Main Header -->
+            <div class="header">
+                <h1><i class="fas fa-spa icon"></i>1st Rate Luxury Parlor</h1>
+                <p>Kasoa West End Road | 📞 0596559112 / 0506497230</p>
+                <p class="subtitle">Complete Salon Management System</p>
+                <div id="currentDateTime" class="mt-2"></div>
+            </div>
+
+            <!-- Login Screen -->
+            <div id="loginScreen">
+                <div class="card">
+                    <h2 class="card-title text-center">System Login</h2>
+                    
+                    <div class="login-options">
+                        <!-- Owner Login -->
+                        <div class="card login-card">
+                            <div class="login-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3>Owner Login</h3>
+                            <p class="mb-3">Full system access</p>
+                            
+                            <div id="ownerLoginForm">
+                                <div class="form-group">
+                                    <label class="form-label">Owner Password</label>
+                                    <input type="password" id="ownerPassword" class="form-control" placeholder="Enter owner password">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button id="btnOwnerSubmit" class="btn btn-success w-100">Login as Owner</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Worker Login -->
+                        <div class="card login-card">
+                            <div class="login-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Worker Login</h3>
+                            <p class="mb-3">Worker access</p>
+                            
+                            <div id="workerLoginForm">
+                                <div class="form-group">
+                                    <label class="form-label">Worker ID</label>
+                                    <input type="text" id="workerId" class="form-control" placeholder="Enter worker ID">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" id="workerPassword" class="form-control" placeholder="Enter password">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button id="btnWorkerSubmit" class="btn btn-primary w-100">Login as Worker</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Dashboard -->
+            <div id="ownerDashboard" class="d-none">
+                <div class="card mb-3">
+                    <div class="d-flex justify-between align-center">
+                        <h2 class="card-title mb-0"><i class="fas fa-crown icon"></i>Owner Dashboard</h2>
+                        <div>
+                            <span id="ownerWelcome" class="text-primary"></span>
+                            <button id="btnOwnerLogout" class="btn btn-outline ml-2">Logout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div id="ownerStats" class="dashboard-grid mb-3"></div>
+
+                <!-- Owner Navigation Tabs -->
+                <div class="tabs mb-3" id="ownerTabs">
+                    <button class="tab active" data-tab="services">💇 Services</button>
+                    <button class="tab" data-tab="products">🛍️ Products</button>
+                    <button class="tab" data-tab="reports">📊 Reports</button>
+                    <button class="tab" data-tab="transactions">🧾 Transactions</button>
+                    <button class="tab" data-tab="customers">👥 Customers</button>
+                    <button class="tab" data-tab="workers">👨‍💼 Workers</button>
+                    <button class="tab" data-tab="system">⚙️ System</button>
+                    <button class="tab" data-tab="loans">💰 Loans</button>
+                    <button class="tab" data-tab="email">📧 Email</button>
+                    <button class="tab" data-tab="datamanagement">💾 Data</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="ownerTabContent">
+                    <!-- Services Tab -->
+                    <div id="tabServices" class="tab-content">
+                        <div class="card mb-3">
+                            <h3 class="card-title">Create New Service Receipt</h3>
+                            <button id="btnNewReceipt" class="btn btn-primary btn-block">
+                                <i class="fas fa-receipt icon"></i>Create Service Receipt
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 class="card-title">Available Services</h3>
+                            <div class="service-grid" id="servicesGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Products Tab -->
+                    <div id="tabProducts" class="tab-content d-none">
+                        <div class="card mb-3">
+                            <div class="d-flex justify-between align-center">
+                                <h3 class="card-title mb-0">Shop Products</h3>
+                                <button id="btnAddProduct" class="btn btn-success">
+                                    <i class="fas fa-plus icon"></i>Add Product
+                                </button>
+                            </div>
+                            <div class="product-grid" id="productsGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="tabReports" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Sales Reports</h3>
+                            <div id="dailyReportContent"></div>
+                            <div class="d-flex gap-2">
+                                <button id="btnGenerateReport" class="btn btn-primary">
+                                    <i class="fas fa-chart-bar icon"></i>Today's Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Tab -->
+                    <div id="tabTransactions" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">All Transactions</h3>
+                            <div class="table-responsive">
+                                <table class="table" id="transactionsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Receipt #</th>
+                                            <th>Customer</th>
+                                            <th>Amount</th>
+                                            <th>Worker</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionsBody">
+                                        <!-- Transactions will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Tab -->
+                    <div id="tabCustomers" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Customer Database</h3>
+                            <div class="form-group">
+                                <input type="text" id="searchCustomerInput" class="form-control" placeholder="Search customers by name or phone">
+                            </div>
+                            <button id="btnSearchCustomer" class="btn btn-primary mb-3">Search</button>
+                            <div id="customersList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Workers Tab -->
+                    <div id="tabWorkers" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Manage Workers</h3>
+                            <div id="workersList"></div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button id="btnAddWorker" class="btn btn-success">
+                                    <i class="fas fa-plus icon"></i>Add New Worker
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Tab -->
+                    <div id="tabSystem" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">System Settings</h3>
+                            <div class="form-group">
+                                <label class="form-label">Change Owner Password</label>
+                                <div class="d-flex gap-2">
+                                    <input type="password" id="newOwnerPassword" class="form-control" placeholder="New password">
+                                    <button id="btnChangePassword" class="btn btn-primary">Change</button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Salon Name</label>
+                                <input type="text" id="salonName" class="form-control" value="1st Rate Luxury Parlor">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Salon Address</label>
+                                <input type="text" id="salonAddress" class="form-control" value="Kasoa West End Road">
+                            </div>
+                            
+                            <button id="btnSaveSettings" class="btn btn-success">Save Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Loans Tab -->
+                    <div id="tabLoans" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Loan Management</h3>
+                            <div id="pendingLoansList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Email Tab -->
+                    <div id="tabEmail" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Email Configuration</h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Sender Email</label>
+                                <input type="email" id="senderEmail" class="form-control" placeholder="your.email@gmail.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">App Password</label>
+                                <input type="password" id="emailPassword" class="form-control" placeholder="Enter app password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Recipient Emails (comma separated)</label>
+                                <input type="text" id="recipientEmails" class="form-control" placeholder="email1@example.com, email2@example.com">
+                            </div>
+                            
+                            <button id="btnSaveEmailConfig" class="btn btn-primary">Save Configuration</button>
+                        </div>
+                    </div>
+
+                    <!-- Data Management Tab -->
+                    <div id="tabDatamanagement" class="tab-content d-none">
+                        <div class="card mb-3">
+                            <h3 class="card-title"><i class="fas fa-database icon"></i> Data Backup & Recovery</h3>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle icon"></i>
+                                <strong>Important:</strong> Always backup your data regularly. Data is stored locally in your browser.
+                            </div>
+                            
+                            <div class="dashboard-grid mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon">🧾</div>
+                                    <div class="stat-value" id="tabTxCount">0</div>
+                                    <div class="stat-label">Transactions</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">👥</div>
+                                    <div class="stat-value" id="tabCustomerCount">0</div>
+                                    <div class="stat-label">Customers</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">📦</div>
+                                    <div class="stat-value" id="tabProductCount">0</div>
+                                    <div class="stat-label">Products</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">💰</div>
+                                    <div class="stat-value" id="tabTotalRevenue">GH₵0</div>
+                                    <div class="stat-label">Total Revenue</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 class="card-title"><i class="fas fa-file-export icon"></i> Export & Import</h3>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle icon"></i>
+                                <strong>Security Notice:</strong> Enter your owner password to export or import data.
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Owner Password Verification</label>
+                                <input type="password" id="exportPassword" class="form-control" placeholder="Enter owner password">
+                            </div>
+                            
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <button id="btnExportData" class="btn btn-success">
+                                    <i class="fas fa-download"></i> Export All Data
+                                </button>
+                                <button id="btnImportData" class="btn btn-warning">
+                                    <i class="fas fa-upload"></i> Import Data
+                                </button>
+                                <button id="btnClearData" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> Clear All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worker Dashboard -->
+            <div id="workerDashboard" class="d-none">
+                <div class="card mb-3">
+                    <div class="d-flex justify-between align-center">
+                        <h2 class="card-title mb-0"><i class="fas fa-user-tie icon"></i>Worker Dashboard</h2>
+                        <div>
+                            <span id="workerWelcome" class="text-primary"></span>
+                            <button id="btnWorkerLogout" class="btn btn-outline ml-2">Logout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worker Stats -->
+                <div id="workerStats" class="dashboard-grid mb-3"></div>
+
+                <!-- Worker Navigation Tabs -->
+                <div class="tabs mb-3" id="workerTabs">
+                    <button class="tab active" data-tab="workerServices">💇 Services</button>
+                    <button class="tab" data-tab="workerProducts">🛍️ Products</button>
+                    <button class="tab" data-tab="mySales">💰 My Sales</button>
+                    <button class="tab" data-tab="myLoans">💳 My Loans</button>
+                    <button class="tab" data-tab="workerProfile">👤 My Profile</button>
+                </div>
+
+                <!-- Worker Tab Content -->
+                <div id="workerTabContent">
+                    <!-- Worker Services Tab -->
+                    <div id="tabWorkerServices" class="tab-content">
+                        <div class="card mb-3">
+                            <h3 class="card-title">Create Service Receipt</h3>
+                            <button id="btnWorkerNewReceipt" class="btn btn-primary btn-block mb-3">
+                                <i class="fas fa-receipt icon"></i>Create New Receipt
+                            </button>
+                            
+                            <div class="service-grid" id="workerServicesGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Worker Products Tab -->
+                    <div id="tabWorkerProducts" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">Sell Products</h3>
+                            <div class="product-grid" id="workerProductsGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- My Sales Tab -->
+                    <div id="tabMySales" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">My Sales Summary</h3>
+                            <div id="workerSalesStats"></div>
+                        </div>
+                    </div>
+
+                    <!-- My Loans Tab -->
+                    <div id="tabMyLoans" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">My Loan Status</h3>
+                            <div id="workerLoansInfo"></div>
+                            <button id="btnRequestLoan" class="btn btn-primary mt-3">
+                                <i class="fas fa-hand-holding-usd icon"></i>Request New Loan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Worker Profile Tab -->
+                    <div id="tabWorkerProfile" class="tab-content d-none">
+                        <div class="card">
+                            <h3 class="card-title">My Profile</h3>
+                            <div id="workerProfileInfo"></div>
+                            <button id="btnChangeWorkerPassword" class="btn btn-warning mt-3">
+                                <i class="fas fa-key icon"></i>Change Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div id="receiptModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Create New Receipt</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="receiptForm"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelReceipt" class="btn btn-outline">Cancel</button>
+                    <button id="btnSaveReceipt" class="btn btn-success">Save Receipt</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Product Modal -->
+        <div id="addProductModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Add New Product</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="productForm">
+                        <div class="form-group">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" id="productName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select id="productCategory" class="form-control" required>
+                                <option value="Hair Care">Hair Care</option>
+                                <option value="Skin Care">Skin Care</option>
+                                <option value="Makeup">Makeup</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price (GH₵)</label>
+                            <input type="number" id="productPrice" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cost Price (GH₵)</label>
+                            <input type="number" id="productCost" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stock Quantity</label>
+                            <input type="number" id="productStock" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Minimum Stock Level</label>
+                            <input type="number" id="productMinStock" class="form-control" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea id="productDescription" class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelProduct" class="btn btn-outline">Cancel</button>
+                    <button id="btnSaveProduct" class="btn btn-success">Save Product</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Worker Modal -->
+        <div id="addWorkerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Add New Worker</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="workerForm">
+                        <div class="form-group">
+                            <label class="form-label">Worker Name</label>
+                            <input type="text" id="workerName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Worker ID</label>
+                            <input type="text" id="newWorkerId" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="newWorkerPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <select id="workerDepartment" class="form-control" required>
+                                <option value="Stylist">Stylist</option>
+                                <option value="Manicurist">Manicurist</option>
+                                <option value="Makeup Artist">Makeup Artist</option>
+                                <option value="Receptionist">Receptionist</option>
+                                <option value="Assistant">Assistant</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Commission Rate (%)</label>
+                            <input type="number" id="workerCommission" class="form-control" value="15" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="workerPhone" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelWorker" class="btn btn-outline">Cancel</button>
+                    <button id="btnSaveWorker" class="btn btn-success">Save Worker</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Request Modal -->
+        <div id="loanRequestModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Request New Loan</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle icon"></i>
+                        Maximum loan amount is 50% of your total commission earned.
+                    </div>
+                    <form id="loanRequestForm">
+                        <div class="form-group">
+                            <label class="form-label">Loan Amount (GH₵)</label>
+                            <input type="number" id="loanAmount" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Purpose</label>
+                            <textarea id="loanPurpose" class="form-control" rows="3" placeholder="Enter loan purpose..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Repayment Period (Months)</label>
+                            <select id="loanPeriod" class="form-control" required>
+                                <option value="1">1 Month</option>
+                                <option value="2">2 Months</option>
+                                <option value="3">3 Months</option>
+                                <option value="6">6 Months</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelLoan" class="btn btn-outline">Cancel</button>
+                    <button id="btnSubmitLoan" class="btn btn-success">Submit Request</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div id="changePasswordModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Change Password</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="passwordChangeForm">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelPassword" class="btn btn-outline">Cancel</button>
+                    <button id="btnUpdatePassword" class="btn btn-success">Update Password</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Print Preview -->
+        <div id="receiptPreview" class="modal">
+            <div class="modal-content" style="max-width: 600px;">
+                <div class="modal-header">
+                    <h3 class="modal-title">Receipt Preview</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="printableReceipt"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnPrintReceipt" class="btn btn-primary">
+                        <i class="fas fa-print icon"></i>Print Receipt
+                    </button>
+                    <button id="btnEmailReceipt" class="btn btn-success">
+                        <i class="fas fa-envelope icon"></i>Email Receipt
+                    </button>
+                    <button id="btnCloseReceipt" class="btn btn-outline">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Token Authentication System
+        class TokenAuth {
+            constructor() {
+                this.validTokens = [
+                    "SALON2024@1STRATE",
+                    "PARLOR@ACCESS2024",
+                    "LUXURY@ADMIN123",
+                    "KASOA@WESTEND2024",
+                    "OWNER@ACCESS225880"
+                ];
+                this.sessionToken = localStorage.getItem('salon_session_token');
+                this.sessionExpiry = localStorage.getItem('salon_session_expiry');
+                this.maxFailedAttempts = 5;
+                this.lockoutDuration = 15 * 60 * 1000;
+                this.initialize();
+            }
+            
+            initialize() {
+                this.bindTokenEvents();
+                this.checkSession();
+            }
+            
+            checkSession() {
+                const now = Date.now();
+                
+                const lockoutUntil = localStorage.getItem('salon_lockout_until');
+                if (lockoutUntil && now < parseInt(lockoutUntil)) {
+                    const remainingMinutes = Math.ceil((parseInt(lockoutUntil) - now) / 60000);
+                    this.showTokenError(`Too many failed attempts. Please try again in ${remainingMinutes} minutes.`);
+                    return;
+                }
+                
+                if (this.sessionToken && this.sessionExpiry && now < parseInt(this.sessionExpiry)) {
+                    this.grantAccess();
+                } else {
+                    localStorage.removeItem('salon_session_token');
+                    localStorage.removeItem('salon_session_expiry');
+                    this.showTokenScreen();
+                }
+            }
+            
+            bindTokenEvents() {
+                document.getElementById('tokenSubmit').addEventListener('click', () => this.verifyToken());
+                document.getElementById('accessToken').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.verifyToken();
+                });
+            }
+            
+            verifyToken() {
+                const tokenInput = document.getElementById('accessToken');
+                const token = tokenInput.value.trim().toUpperCase();
+                const errorDiv = document.getElementById('tokenError');
+                
+                errorDiv.textContent = '';
+                errorDiv.classList.remove('shake');
+                
+                if (!token) {
+                    errorDiv.textContent = 'Please enter an access token';
+                    errorDiv.classList.add('shake');
+                    return;
+                }
+                
+                const lockoutUntil = localStorage.getItem('salon_lockout_until');
+                const now = Date.now();
+                
+                if (lockoutUntil && now < parseInt(lockoutUntil)) {
+                    const remainingMinutes = Math.ceil((parseInt(lockoutUntil) - now) / 60000);
+                    errorDiv.textContent = `Account locked. Try again in ${remainingMinutes} minutes.`;
+                    errorDiv.classList.add('shake');
+                    return;
+                }
+                
+                let failedAttempts = parseInt(localStorage.getItem('salon_failed_attempts') || '0');
+                const lastAttemptTime = localStorage.getItem('salon_last_attempt_time');
+                
+                if (lastAttemptTime && (now - parseInt(lastAttemptTime)) > 3600000) {
+                    failedAttempts = 0;
+                    localStorage.removeItem('salon_failed_attempts');
+                }
+                
+                if (this.validTokens.includes(token)) {
+                    failedAttempts = 0;
+                    localStorage.removeItem('salon_failed_attempts');
+                    localStorage.removeItem('salon_lockout_until');
+                    
+                    this.createSession(token);
+                    this.grantAccess();
+                } else {
+                    failedAttempts++;
+                    localStorage.setItem('salon_failed_attempts', failedAttempts.toString());
+                    localStorage.setItem('salon_last_attempt_time', now.toString());
+                    
+                    const remainingAttempts = this.maxFailedAttempts - failedAttempts;
+                    
+                    if (remainingAttempts <= 0) {
+                        const lockoutTime = now + this.lockoutDuration;
+                        localStorage.setItem('salon_lockout_until', lockoutTime.toString());
+                        errorDiv.textContent = 'Too many failed attempts. Account locked for 15 minutes.';
+                    } else {
+                        errorDiv.textContent = `Invalid token. ${remainingAttempts} attempt(s) remaining.`;
+                    }
+                    
+                    errorDiv.classList.add('shake');
+                    tokenInput.value = '';
+                    tokenInput.focus();
+                }
+            }
+            
+            createSession(token) {
+                const now = Date.now();
+                const sessionDuration = 24 * 60 * 60 * 1000;
+                const expiryTime = now + sessionDuration;
+                
+                const sessionToken = btoa(token + ':' + now);
+                
+                localStorage.setItem('salon_session_token', sessionToken);
+                localStorage.setItem('salon_session_expiry', expiryTime.toString());
+                this.sessionToken = sessionToken;
+                this.sessionExpiry = expiryTime.toString();
+            }
+            
+            grantAccess() {
+                document.getElementById('tokenScreen').classList.add('d-none');
+                document.getElementById('mainSystem').classList.remove('d-none');
+                
+                if (!window.salonSystem) {
+                    window.salonSystem = new SalonSystem();
+                }
+            }
+            
+            showTokenScreen() {
+                document.getElementById('tokenScreen').classList.remove('d-none');
+                document.getElementById('mainSystem').classList.add('d-none');
+                
+                localStorage.removeItem('salon_session_token');
+                localStorage.removeItem('salon_session_expiry');
+            }
+            
+            showTokenError(message) {
+                const errorDiv = document.getElementById('tokenError');
+                errorDiv.textContent = message;
+                errorDiv.classList.add('shake');
+                
+                setTimeout(() => {
+                    errorDiv.classList.remove('shake');
+                }, 500);
+            }
+        }
+        
+        // Salon Management System
+        class SalonSystem {
+            constructor() {
+                console.log("SalonSystem constructor called");
+                this.initializeData();
+                this.init();
+            }
+            
+            initializeData() {
+                console.log("Initializing data...");
+                const savedData = localStorage.getItem('salonData');
+                const savedSettings = localStorage.getItem('salonSettings');
+                
+                if (savedData) {
+                    try {
+                        this.data = JSON.parse(savedData);
+                        console.log("Data loaded from localStorage");
+                    } catch (e) {
+                        console.error("Error parsing saved data:", e);
+                        this.createDefaultData();
+                    }
+                } else {
+                    this.createDefaultData();
+                }
+                
+                if (savedSettings) {
+                    try {
+                        this.salonInfo = JSON.parse(savedSettings);
+                    } catch (e) {
+                        console.error("Error parsing settings:", e);
+                        this.createDefaultSettings();
+                    }
+                } else {
+                    this.createDefaultSettings();
+                }
+                
+                this.services = {
+                    "Haircut": { price: 40.0, duration: 30, category: "Both" },
+                    "Cut and Dye": { price: 40.0, duration: 60, category: "Both" },
+                    "Color Dye": { price: 100.0, duration: 90, category: "Female" },
+                    "Makeup": { price: 200.0, duration: 45, category: "Female" },
+                    "Pedicure": { price: 300.0, duration: 60, category: "Female" },
+                    "Manicure": { price: 250.0, duration: 45, category: "Female" },
+                    "Frontal": { price: 150.0, duration: 120, category: "Female" },
+                    "Wig Making": { price: 300.0, duration: 180, category: "Female" }
+                };
+                
+                this.currentUser = null;
+                this.currentUserType = null;
+                this.currentWorkerId = null;
+                
+                this.selectedServices = [];
+                this.selectedProducts = [];
+                this.currentReceipt = null;
+                
+                console.log("Data initialization complete");
+            }
+            
+            createDefaultData() {
+                console.log("Creating default data...");
+                this.data = {
+                    owner_password: "225880",
+                    workers: {
+                        "1200": {
+                            name: "Mark",
+                            password: "1200",
+                            department: "Stylist",
+                            commission_rate: 15.0,
+                            total_commission: 0.0,
+                            loans: [],
+                            total_loan_balance: 0.0,
+                            total_borrowed: 0.0,
+                            total_repaid: 0.0,
+                            active_loans: 0,
+                            phone: "0596559112"
+                        },
+                        "2100": {
+                            name: "Joy",
+                            password: "2100",
+                            department: "Stylist",
+                            commission_rate: 15.0,
+                            total_commission: 0.0,
+                            loans: [],
+                            total_loan_balance: 0.0,
+                            total_borrowed: 0.0,
+                            total_repaid: 0.0,
+                            active_loans: 0,
+                            phone: "0506497230"
+                        }
+                    },
+                    transactions: [],
+                    customers: {},
+                    appointments: [],
+                    system_loans: [],
+                    email_log: [],
+                    products: {},
+                    product_sales: [],
+                    stock_history: [],
+                    last_receipt: 1000,
+                    settings: {
+                        auto_backup: true,
+                        auto_email: false,
+                        enable_loans: true,
+                        enable_change_calc: true,
+                        salon_name: "1st Rate Luxury Parlor",
+                        salon_address: "Kasoa West End Road",
+                        salon_phone1: "0596559112",
+                        salon_phone2: "0506497230",
+                        working_hours: "8:00 AM - 8:00 PM",
+                        tax_rates: {
+                            NHIL: 2.5,
+                            GETFUND: 2.5,
+                            TOURISM_LEVY: 1.0,
+                            VAT: 15.0
+                        }
+                    }
+                };
+            }
+            
+            createDefaultSettings() {
+                this.salonInfo = {
+                    email_recipients: [],
+                    email_sender: "",
+                    email_password: "",
+                    email_smtp: "smtp.gmail.com",
+                    email_port: 587,
+                    last_backup: null
+                };
+            }
+            
+            init() {
+                console.log("Initializing system...");
+                this.loadData();
+                this.updateDateTime();
+                setInterval(() => this.updateDateTime(), 1000);
+                this.bindEvents();
+                this.renderServices();
+                this.renderProducts();
+                this.renderWorkerServices();
+                console.log("System initialization complete");
+            }
+            
+            loadData() {
+                this.updateHeaderInfo();
+            }
+            
+            saveData() {
+                try {
+                    localStorage.setItem('salonData', JSON.stringify(this.data));
+                    localStorage.setItem('salonSettings', JSON.stringify(this.salonInfo));
+                    console.log("Data saved successfully");
+                    return true;
+                } catch (e) {
+                    console.error("Error saving data:", e);
+                    this.showAlert("Error saving data to browser storage. Data may be lost if you refresh.", "danger");
+                    return false;
+                }
+            }
+            
+            updateHeaderInfo() {
+                const salonName = this.data.settings.salon_name || "1st Rate Luxury Parlor";
+                const salonAddress = this.data.settings.salon_address || "Kasoa West End Road";
+                const phone1 = this.data.settings.salon_phone1 || "0596559112";
+                const phone2 = this.data.settings.salon_phone2 || "0506497230";
+                
+                document.querySelector('.header h1').innerHTML = `<i class="fas fa-spa icon"></i>${salonName}`;
+                document.querySelector('.header p').textContent = `${salonAddress} | 📞 ${phone1} / ${phone2}`;
+                
+                if (document.getElementById('salonName')) {
+                    document.getElementById('salonName').value = salonName;
+                    document.getElementById('salonAddress').value = salonAddress;
+                }
+            }
+            
+            updateDateTime() {
+                const now = new Date();
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                };
+                const dateTimeStr = now.toLocaleDateString('en-US', options);
+                const dateTimeElement = document.getElementById('currentDateTime');
+                if (dateTimeElement) {
+                    dateTimeElement.textContent = dateTimeStr;
+                }
+            }
+            
+            bindEvents() {
+                console.log("Binding events...");
+                
+                // Login buttons
+                document.getElementById('btnOwnerSubmit')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.ownerLogin();
+                });
+                
+                document.getElementById('btnWorkerSubmit')?.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.workerLogin();
+                });
+                
+                // Enter key for login forms
+                document.getElementById('ownerPassword')?.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.ownerLogin();
+                });
+                
+                document.getElementById('workerPassword')?.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.workerLogin();
+                });
+                
+                // Logout buttons
+                document.getElementById('btnOwnerLogout')?.addEventListener('click', () => this.logout());
+                document.getElementById('btnWorkerLogout')?.addEventListener('click', () => this.logout());
+                
+                // Owner dashboard tabs
+                document.querySelectorAll('#ownerTabs .tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        this.switchOwnerTab(e.target.dataset.tab);
+                    });
+                });
+                
+                // Worker dashboard tabs
+                document.querySelectorAll('#workerTabs .tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        this.switchWorkerTab(e.target.dataset.tab);
+                    });
+                });
+                
+                // Owner buttons
+                document.getElementById('btnSaveSettings')?.addEventListener('click', () => this.saveSystemSettings());
+                document.getElementById('btnChangePassword')?.addEventListener('click', () => this.changeOwnerPassword());
+                document.getElementById('btnSaveEmailConfig')?.addEventListener('click', () => this.saveEmailConfig());
+                document.getElementById('btnGenerateReport')?.addEventListener('click', () => this.generateDailyReport());
+                document.getElementById('btnSearchCustomer')?.addEventListener('click', () => this.loadCustomers());
+                document.getElementById('btnAddWorker')?.addEventListener('click', () => this.showAddWorkerModal());
+                document.getElementById('btnAddProduct')?.addEventListener('click', () => this.showAddProductModal());
+                document.getElementById('btnNewReceipt')?.addEventListener('click', () => this.showReceiptModal());
+                
+                // Worker buttons
+                document.getElementById('btnWorkerNewReceipt')?.addEventListener('click', () => this.showReceiptModal());
+                document.getElementById('btnRequestLoan')?.addEventListener('click', () => this.showLoanRequestModal());
+                document.getElementById('btnChangeWorkerPassword')?.addEventListener('click', () => this.showChangePasswordModal());
+                
+                // Data management buttons
+                document.getElementById('btnExportData')?.addEventListener('click', () => this.verifyAndExport());
+                document.getElementById('btnImportData')?.addEventListener('click', () => this.verifyAndImport());
+                document.getElementById('btnClearData')?.addEventListener('click', () => this.verifyAndClearData());
+                
+                // Modal close buttons
+                document.querySelectorAll('.modal-close').forEach(btn => {
+                    btn.addEventListener('click', () => this.closeAllModals());
+                });
+                
+                document.getElementById('btnCancelReceipt')?.addEventListener('click', () => this.closeAllModals());
+                document.getElementById('btnCancelProduct')?.addEventListener('click', () => this.closeAllModals());
+                document.getElementById('btnCancelWorker')?.addEventListener('click', () => this.closeAllModals());
+                document.getElementById('btnCancelLoan')?.addEventListener('click', () => this.closeAllModals());
+                document.getElementById('btnCancelPassword')?.addEventListener('click', () => this.closeAllModals());
+                document.getElementById('btnCloseReceipt')?.addEventListener('click', () => this.closeAllModals());
+                
+                // Form submit buttons
+                document.getElementById('btnSaveReceipt')?.addEventListener('click', () => this.saveReceipt());
+                document.getElementById('btnSaveProduct')?.addEventListener('click', () => this.saveProduct());
+                document.getElementById('btnSaveWorker')?.addEventListener('click', () => this.saveWorker());
+                document.getElementById('btnSubmitLoan')?.addEventListener('click', () => this.submitLoanRequest());
+                document.getElementById('btnUpdatePassword')?.addEventListener('click', () => this.updateWorkerPassword());
+                document.getElementById('btnPrintReceipt')?.addEventListener('click', () => this.printReceipt());
+                document.getElementById('btnEmailReceipt')?.addEventListener('click', () => this.emailReceipt());
+                
+                // Search customer input
+                document.getElementById('searchCustomerInput')?.addEventListener('input', (e) => this.searchCustomer(e.target.value));
+                
+                // Enter key for export password
+                document.getElementById('exportPassword')?.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.verifyAndExport();
+                });
+                
+                console.log("Events bound successfully");
+            }
+            
+            // Login Functions
+            ownerLogin() {
+                const password = document.getElementById('ownerPassword').value;
+                
+                if (!password) {
+                    this.showAlert("Please enter owner password", "danger");
+                    return;
+                }
+                
+                if (password === this.data.owner_password) {
+                    this.currentUser = "Owner";
+                    this.currentUserType = "owner";
+                    this.showOwnerDashboard();
+                    document.getElementById('ownerPassword').value = "";
+                    this.showAlert("Login successful! Welcome Owner!", "success");
+                } else {
+                    this.showAlert("Incorrect password!", "danger");
+                }
+            }
+            
+            workerLogin() {
+                const workerId = document.getElementById('workerId').value.trim();
+                const password = document.getElementById('workerPassword').value;
+                
+                if (!workerId || !password) {
+                    this.showAlert("Please enter both Worker ID and Password", "danger");
+                    return;
+                }
+                
+                const worker = this.data.workers[workerId];
+                if (worker && worker.password === password) {
+                    this.currentUser = worker.name;
+                    this.currentUserType = "worker";
+                    this.currentWorkerId = workerId;
+                    this.showWorkerDashboard();
+                    document.getElementById('workerId').value = "";
+                    document.getElementById('workerPassword').value = "";
+                    this.showAlert(`Welcome, ${worker.name}!`, "success");
+                } else {
+                    this.showAlert("Invalid Worker ID or Password", "danger");
+                }
+            }
+            
+            showOwnerDashboard() {
+                document.getElementById('loginScreen').classList.add('d-none');
+                document.getElementById('workerDashboard').classList.add('d-none');
+                document.getElementById('ownerDashboard').classList.remove('d-none');
+                
+                document.getElementById('ownerWelcome').textContent = `Welcome, ${this.currentUser}!`;
+                this.updateOwnerStats();
+                this.updateHeaderInfo();
+                this.refreshDataDashboard();
+            }
+            
+            showWorkerDashboard() {
+                document.getElementById('loginScreen').classList.add('d-none');
+                document.getElementById('ownerDashboard').classList.add('d-none');
+                document.getElementById('workerDashboard').classList.remove('d-none');
+                
+                document.getElementById('workerWelcome').textContent = `Welcome, ${this.currentUser}!`;
+                this.updateWorkerStats();
+                this.loadWorkerProfile();
+                this.loadWorkerSales();
+                this.loadWorkerLoans();
+            }
+            
+            logout() {
+                this.currentUser = null;
+                this.currentUserType = null;
+                this.currentWorkerId = null;
+                this.selectedServices = [];
+                this.selectedProducts = [];
+                
+                document.getElementById('ownerDashboard').classList.add('d-none');
+                document.getElementById('workerDashboard').classList.add('d-none');
+                document.getElementById('loginScreen').classList.remove('d-none');
+                
+                this.showAlert("Logged out successfully!", "info");
+            }
+            
+            // Tab Switching
+            switchOwnerTab(tabName) {
+                document.querySelectorAll('#ownerTabs .tab').forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.dataset.tab === tabName) tab.classList.add('active');
+                });
+                
+                document.querySelectorAll('#ownerTabContent .tab-content').forEach(content => {
+                    content.classList.add('d-none');
+                });
+                
+                const tabId = `tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`;
+                const tabElement = document.getElementById(tabId);
+                if (tabElement) {
+                    tabElement.classList.remove('d-none');
+                    
+                    switch(tabName) {
+                        case 'datamanagement':
+                            this.refreshDataDashboard();
+                            break;
+                        case 'customers':
+                            this.loadCustomers();
+                            break;
+                        case 'workers':
+                            this.loadWorkersList();
+                            break;
+                        case 'reports':
+                            this.generateDailyReport();
+                            break;
+                        case 'transactions':
+                            this.loadTransactionsTable();
+                            break;
+                        case 'loans':
+                            this.loadPendingLoans();
+                            break;
+                    }
+                }
+            }
+            
+            switchWorkerTab(tabName) {
+                document.querySelectorAll('#workerTabs .tab').forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.dataset.tab === tabName) tab.classList.add('active');
+                });
+                
+                document.querySelectorAll('#workerTabContent .tab-content').forEach(content => {
+                    content.classList.add('d-none');
+                });
+                
+                let tabId;
+                switch(tabName) {
+                    case 'workerServices':
+                        tabId = 'tabWorkerServices';
+                        break;
+                    case 'workerProducts':
+                        tabId = 'tabWorkerProducts';
+                        break;
+                    case 'mySales':
+                        tabId = 'tabMySales';
+                        this.loadWorkerSales();
+                        break;
+                    case 'myLoans':
+                        tabId = 'tabMyLoans';
+                        this.loadWorkerLoans();
+                        break;
+                    case 'workerProfile':
+                        tabId = 'tabWorkerProfile';
+                        this.loadWorkerProfile();
+                        break;
+                    default:
+                        tabId = `tab${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`;
+                }
+                
+                const tabElement = document.getElementById(tabId);
+                if (tabElement) {
+                    tabElement.classList.remove('d-none');
+                }
+            }
+            
+            // Service and Product Rendering
+            renderServices() {
+                const servicesGrid = document.getElementById('servicesGrid');
+                
+                if (servicesGrid) {
+                    servicesGrid.innerHTML = '';
+                    
+                    Object.entries(this.services).forEach(([name, service]) => {
+                        const serviceCard = this.createServiceCard(name, service);
+                        servicesGrid.innerHTML += serviceCard;
+                    });
+                }
+            }
+            
+            renderWorkerServices() {
+                const workerServicesGrid = document.getElementById('workerServicesGrid');
+                
+                if (workerServicesGrid) {
+                    workerServicesGrid.innerHTML = '';
+                    
+                    Object.entries(this.services).forEach(([name, service]) => {
+                        const serviceCard = this.createServiceCard(name, service);
+                        workerServicesGrid.innerHTML += serviceCard;
+                    });
+                    
+                    // Add click event to service cards
+                    workerServicesGrid.querySelectorAll('.service-card').forEach(card => {
+                        card.addEventListener('click', (e) => {
+                            const serviceName = e.currentTarget.querySelector('.service-name').textContent;
+                            this.addServiceToReceipt(serviceName);
+                        });
+                    });
+                }
+            }
+            
+            createServiceCard(name, service) {
+                return `
+                    <div class="service-card">
+                        <div class="service-name">${name}</div>
+                        <div class="service-price">GH₵${service.price.toFixed(2)}</div>
+                        <div class="service-category">${service.category}</div>
+                        <small>${service.duration} mins</small>
+                    </div>
+                `;
+            }
+            
+            renderProducts() {
+                const productsGrid = document.getElementById('productsGrid');
+                const workerProductsGrid = document.getElementById('workerProductsGrid');
+                
+                // Add some sample products for demo
+                if (Object.keys(this.data.products).length === 0) {
+                    this.data.products = {
+                        "PROD001": {
+                            name: "Shampoo",
+                            category: "Hair Care",
+                            price: 25.00,
+                            cost_price: 15.00,
+                            stock: 50,
+                            min_stock: 10,
+                            description: "Professional shampoo"
+                        },
+                        "PROD002": {
+                            name: "Conditioner",
+                            category: "Hair Care",
+                            price: 30.00,
+                            cost_price: 18.00,
+                            stock: 40,
+                            min_stock: 10,
+                            description: "Hair conditioner"
+                        }
+                    };
+                    this.saveData();
+                }
+                
+                // Render for owner
+                if (productsGrid) {
+                    productsGrid.innerHTML = '';
+                    Object.entries(this.data.products).forEach(([id, product]) => {
+                        const productCard = this.createProductCard(id, product);
+                        productsGrid.innerHTML += productCard;
+                    });
+                }
+                
+                // Render for worker
+                if (workerProductsGrid) {
+                    workerProductsGrid.innerHTML = '';
+                    Object.entries(this.data.products).forEach(([id, product]) => {
+                        const productCard = this.createProductCard(id, product, true);
+                        workerProductsGrid.innerHTML += productCard;
+                    });
+                    
+                    // Add click event to product cards
+                    workerProductsGrid.querySelectorAll('.product-card').forEach(card => {
+                        card.addEventListener('click', (e) => {
+                            const productId = e.currentTarget.dataset.productId;
+                            this.addProductToReceipt(productId);
+                        });
+                    });
+                }
+            }
+            
+            createProductCard(id, product, clickable = false) {
+                let stockBadge = '';
+                if (product.stock <= 0) {
+                    stockBadge = '<span class="product-badge stock-out">Out of Stock</span>';
+                } else if (product.stock <= product.min_stock) {
+                    stockBadge = `<span class="product-badge stock-low">Low: ${product.stock}</span>`;
+                } else {
+                    stockBadge = `<span class="product-badge">Stock: ${product.stock}</span>`;
+                }
+                
+                return `
+                    <div class="product-card ${clickable ? 'clickable' : ''}" ${clickable ? `data-product-id="${id}"` : ''}>
+                        ${stockBadge}
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">GH₵${product.price.toFixed(2)}</div>
+                        <div class="product-category">${product.category}</div>
+                        <small>Cost: GH₵${product.cost_price.toFixed(2)}</small>
+                    </div>
+                `;
+            }
+            
+            // Statistics and Reports
+            updateOwnerStats() {
+                const today = new Date().toISOString().split('T')[0];
+                const todayTransactions = this.data.transactions.filter(t => t.date === today);
+                const totalAmount = todayTransactions.reduce((sum, t) => sum + (t.total_amount || 0), 0);
+                const productCount = Object.keys(this.data.products).length;
+                const customerCount = Object.keys(this.data.customers).length;
+                
+                const statsHtml = `
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-value">GH₵${totalAmount.toFixed(2)}</div>
+                        <div class="stat-label">Today's Sales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🧾</div>
+                        <div class="stat-value">${todayTransactions.length}</div>
+                        <div class="stat-label">Today's Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-value">${productCount}</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">${customerCount}</div>
+                        <div class="stat-label">Total Customers</div>
+                    </div>
+                `;
+                
+                const ownerStatsElement = document.getElementById('ownerStats');
+                if (ownerStatsElement) {
+                    ownerStatsElement.innerHTML = statsHtml;
+                }
+            }
+            
+            updateWorkerStats() {
+                if (!this.currentWorkerId) return;
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                if (!worker) return;
+                
+                const today = new Date().toISOString().split('T')[0];
+                const workerTransactions = this.data.transactions.filter(t => 
+                    t.worker_id === this.currentWorkerId && t.date === today
+                );
+                
+                const todaySales = workerTransactions.reduce((sum, t) => sum + (t.total_amount || 0), 0);
+                const todayCommission = todaySales * (worker.commission_rate / 100);
+                
+                const statsHtml = `
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-value">GH₵${todaySales.toFixed(2)}</div>
+                        <div class="stat-label">Today's Sales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-value">GH₵${todayCommission.toFixed(2)}</div>
+                        <div class="stat-label">Today's Commission</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🧾</div>
+                        <div class="stat-value">${workerTransactions.length}</div>
+                        <div class="stat-label">Today's Receipts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-value">GH₵${worker.total_commission.toFixed(2)}</div>
+                        <div class="stat-label">Total Commission</div>
+                    </div>
+                `;
+                
+                const workerStatsElement = document.getElementById('workerStats');
+                if (workerStatsElement) {
+                    workerStatsElement.innerHTML = statsHtml;
+                }
+            }
+            
+            // Worker Functions
+            loadWorkerProfile() {
+                if (!this.currentWorkerId) return;
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                if (!worker) return;
+                
+                const profileHtml = `
+                    <div class="alert alert-info">
+                        <strong>Name:</strong> ${worker.name}<br>
+                        <strong>Worker ID:</strong> ${this.currentWorkerId}<br>
+                        <strong>Department:</strong> ${worker.department}<br>
+                        <strong>Commission Rate:</strong> ${worker.commission_rate}%<br>
+                        <strong>Phone:</strong> ${worker.phone || 'Not provided'}<br>
+                        <strong>Total Commission Earned:</strong> GH₵${worker.total_commission.toFixed(2)}<br>
+                        <strong>Loan Balance:</strong> GH₵${worker.total_loan_balance.toFixed(2)}
+                    </div>
+                `;
+                
+                const profileElement = document.getElementById('workerProfileInfo');
+                if (profileElement) {
+                    profileElement.innerHTML = profileHtml;
+                }
+            }
+            
+            loadWorkerSales() {
+                if (!this.currentWorkerId) return;
+                
+                const workerTransactions = this.data.transactions.filter(t => t.worker_id === this.currentWorkerId);
+                const today = new Date().toISOString().split('T')[0];
+                const todaySales = workerTransactions
+                    .filter(t => t.date === today)
+                    .reduce((sum, t) => sum + (t.total_amount || 0), 0);
+                
+                const totalSales = workerTransactions.reduce((sum, t) => sum + (t.total_amount || 0), 0);
+                const worker = this.data.workers[this.currentWorkerId];
+                const totalCommission = worker.total_commission || 0;
+                
+                const salesHtml = `
+                    <div class="alert alert-success">
+                        <strong>Today's Sales:</strong> GH₵${todaySales.toFixed(2)}<br>
+                        <strong>Total Sales:</strong> GH₵${totalSales.toFixed(2)}<br>
+                        <strong>Total Commission:</strong> GH₵${totalCommission.toFixed(2)}<br>
+                        <strong>Total Transactions:</strong> ${workerTransactions.length}<br>
+                        <strong>Average per Transaction:</strong> GH₵${(totalSales / (workerTransactions.length || 1)).toFixed(2)}
+                    </div>
+                `;
+                
+                const salesElement = document.getElementById('workerSalesStats');
+                if (salesElement) {
+                    salesElement.innerHTML = salesHtml;
+                }
+            }
+            
+            loadWorkerLoans() {
+                if (!this.currentWorkerId) return;
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                if (!worker) return;
+                
+                let loansHtml = '';
+                
+                if (worker.loans && worker.loans.length > 0) {
+                    loansHtml = '<div class="alert alert-info"><strong>Your Loans:</strong></div>';
+                    
+                    worker.loans.forEach((loan, index) => {
+                        const status = loan.status || 'Pending';
+                        const statusClass = status === 'Approved' ? 'success' : 
+                                          status === 'Rejected' ? 'danger' : 'warning';
+                        
+                        loansHtml += `
+                            <div class="alert alert-${statusClass} mb-2">
+                                <strong>Loan #${index + 1}</strong><br>
+                                Amount: GH₵${loan.amount.toFixed(2)}<br>
+                                Purpose: ${loan.purpose}<br>
+                                Date: ${loan.date}<br>
+                                Status: <span class="text-${statusClass}">${status}</span><br>
+                                ${loan.repayment_period ? `Repayment Period: ${loan.repayment_period} months<br>` : ''}
+                                ${loan.balance ? `Balance: GH₵${loan.balance.toFixed(2)}` : ''}
+                            </div>
+                        `;
+                    });
+                } else {
+                    loansHtml = '<div class="alert alert-info">No loans found.</div>';
+                }
+                
+                const loansElement = document.getElementById('workerLoansInfo');
+                if (loansElement) {
+                    loansElement.innerHTML = loansHtml;
+                }
+            }
+            
+            // Receipt Functions
+            showReceiptModal() {
+                this.selectedServices = [];
+                this.selectedProducts = [];
+                
+                const receiptForm = document.getElementById('receiptForm');
+                if (receiptForm) {
+                    receiptForm.innerHTML = `
+                        <div class="form-group">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" id="customerName" class="form-control" placeholder="Enter customer name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Customer Phone</label>
+                            <input type="tel" id="customerPhone" class="form-control" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Payment Method</label>
+                            <select id="paymentMethod" class="form-control">
+                                <option value="Cash">Cash</option>
+                                <option value="Mobile Money">Mobile Money</option>
+                                <option value="Card">Card</option>
+                                <option value="Credit">Credit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount Paid</label>
+                            <input type="number" id="amountPaid" class="form-control" placeholder="Enter amount paid" step="0.01">
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle icon"></i>
+                            Add services and products from their respective tabs.
+                        </div>
+                        <div id="receiptItems" class="mb-3"></div>
+                        <div class="alert alert-success" id="receiptSummary">
+                            <strong>Total: GH₵0.00</strong>
+                        </div>
+                    `;
+                }
+                
+                this.showModal('receiptModal');
+            }
+            
+            addServiceToReceipt(serviceName) {
+                const service = this.services[serviceName];
+                if (!service) return;
+                
+                this.selectedServices.push({
+                    name: serviceName,
+                    price: service.price,
+                    type: 'service'
+                });
+                
+                this.updateReceiptItems();
+                this.showAlert(`Added ${serviceName} to receipt`, 'success');
+            }
+            
+            addProductToReceipt(productId) {
+                const product = this.data.products[productId];
+                if (!product) return;
+                
+                if (product.stock <= 0) {
+                    this.showAlert(`${product.name} is out of stock!`, 'danger');
+                    return;
+                }
+                
+                this.selectedProducts.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    type: 'product'
+                });
+                
+                this.updateReceiptItems();
+                this.showAlert(`Added ${product.name} to receipt`, 'success');
+            }
+            
+            updateReceiptItems() {
+                const receiptItems = document.getElementById('receiptItems');
+                if (!receiptItems) return;
+                
+                let itemsHtml = '<h4>Selected Items:</h4>';
+                let total = 0;
+                
+                // Add services
+                this.selectedServices.forEach(service => {
+                    itemsHtml += `
+                        <div class="receipt-item">
+                            <span>${service.name} (Service)</span>
+                            <span>GH₵${service.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += service.price;
+                });
+                
+                // Add products
+                this.selectedProducts.forEach(product => {
+                    itemsHtml += `
+                        <div class="receipt-item">
+                            <span>${product.name} (Product)</span>
+                            <span>GH₵${product.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                    total += product.price;
+                });
+                
+                receiptItems.innerHTML = itemsHtml;
+                
+                const receiptSummary = document.getElementById('receiptSummary');
+                if (receiptSummary) {
+                    receiptSummary.innerHTML = `<strong>Total: GH₵${total.toFixed(2)}</strong>`;
+                }
+            }
+            
+            saveReceipt() {
+                const customerName = document.getElementById('customerName')?.value.trim() || 'Walk-in Customer';
+                const customerPhone = document.getElementById('customerPhone')?.value.trim() || '';
+                const paymentMethod = document.getElementById('paymentMethod')?.value || 'Cash';
+                const amountPaid = parseFloat(document.getElementById('amountPaid')?.value || 0);
+                
+                // Calculate total
+                let total = 0;
+                this.selectedServices.forEach(service => total += service.price);
+                this.selectedProducts.forEach(product => total += product.price);
+                
+                if (total === 0) {
+                    this.showAlert("Please add at least one service or product to the receipt", "danger");
+                    return;
+                }
+                
+                // Generate receipt number
+                this.data.last_receipt = (this.data.last_receipt || 1000) + 1;
+                const receiptNo = `RCP${this.data.last_receipt}`;
+                
+                // Create transaction
+                const transaction = {
+                    receipt_no: receiptNo,
+                    date: new Date().toISOString().split('T')[0],
+                    time: new Date().toLocaleTimeString(),
+                    customer_name: customerName,
+                    customer_phone: customerPhone,
+                    services: [...this.selectedServices],
+                    products: [...this.selectedProducts],
+                    total_amount: total,
+                    amount_paid: amountPaid,
+                    change_given: Math.max(0, amountPaid - total),
+                    payment_method: paymentMethod,
+                    worker_id: this.currentWorkerId || 'owner',
+                    worker_name: this.currentUser,
+                    status: 'completed'
+                };
+                
+                // Update stock for products sold
+                this.selectedProducts.forEach(item => {
+                    const product = this.data.products[item.id];
+                    if (product) {
+                        product.stock = Math.max(0, product.stock - 1);
+                    }
+                });
+                
+                // Add to transactions
+                this.data.transactions.push(transaction);
+                
+                // Update customer record
+                if (customerPhone) {
+                    if (!this.data.customers[customerPhone]) {
+                        this.data.customers[customerPhone] = {
+                            name: customerName,
+                            visits: 0,
+                            total_spent: 0,
+                            last_visit: transaction.date
+                        };
+                    }
+                    
+                    const customer = this.data.customers[customerPhone];
+                    customer.visits = (customer.visits || 0) + 1;
+                    customer.total_spent = (customer.total_spent || 0) + total;
+                    customer.last_visit = transaction.date;
+                }
+                
+                // Update worker commission if applicable
+                if (this.currentWorkerId && this.currentUserType === 'worker') {
+                    const worker = this.data.workers[this.currentWorkerId];
+                    if (worker) {
+                        const commission = total * (worker.commission_rate / 100);
+                        worker.total_commission = (worker.total_commission || 0) + commission;
+                    }
+                }
+                
+                // Save data
+                this.saveData();
+                
+                // Show receipt preview
+                this.showReceiptPreview(transaction);
+                
+                // Close modal
+                this.closeAllModals();
+                
+                // Reset selections
+                this.selectedServices = [];
+                this.selectedProducts = [];
+                
+                // Update stats
+                if (this.currentUserType === 'owner') {
+                    this.updateOwnerStats();
+                } else {
+                    this.updateWorkerStats();
+                }
+                
+                this.showAlert(`Receipt ${receiptNo} saved successfully!`, 'success');
+            }
+            
+            showReceiptPreview(transaction) {
+                const printableReceipt = document.getElementById('printableReceipt');
+                if (!printableReceipt) return;
+                
+                let itemsHtml = '';
+                transaction.services.forEach(service => {
+                    itemsHtml += `
+                        <div class="receipt-item">
+                            <span>${service.name}</span>
+                            <span>GH₵${service.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+                
+                transaction.products.forEach(product => {
+                    itemsHtml += `
+                        <div class="receipt-item">
+                            <span>${product.name}</span>
+                            <span>GH₵${product.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+                
+                const receiptHtml = `
+                    <div class="receipt">
+                        <div class="receipt-header">
+                            <div class="receipt-title">${this.data.settings.salon_name}</div>
+                            <div>${this.data.settings.salon_address}</div>
+                            <div>📞 ${this.data.settings.salon_phone1} / ${this.data.settings.salon_phone2}</div>
+                            <div class="receipt-number">Receipt #: ${transaction.receipt_no}</div>
+                            <div>Date: ${transaction.date} ${transaction.time}</div>
+                        </div>
+                        
+                        <div class="receipt-body">
+                            <div class="receipt-item">
+                                <span>Customer:</span>
+                                <span>${transaction.customer_name}</span>
+                            </div>
+                            ${transaction.customer_phone ? `
+                            <div class="receipt-item">
+                                <span>Phone:</span>
+                                <span>${transaction.customer_phone}</span>
+                            </div>` : ''}
+                            <div class="receipt-item">
+                                <span>Worker:</span>
+                                <span>${transaction.worker_name}</span>
+                            </div>
+                            <div class="receipt-item">
+                                <span>Payment:</span>
+                                <span>${transaction.payment_method}</span>
+                            </div>
+                            
+                            <div style="margin: 20px 0; border-top: 1px dashed #ccc;"></div>
+                            
+                            ${itemsHtml}
+                            
+                            <div style="margin: 20px 0; border-top: 1px dashed #ccc;"></div>
+                            
+                            <div class="receipt-total">
+                                <span>TOTAL:</span>
+                                <span>GH₵${transaction.total_amount.toFixed(2)}</span>
+                            </div>
+                            
+                            ${transaction.amount_paid > 0 ? `
+                            <div class="receipt-item">
+                                <span>Amount Paid:</span>
+                                <span>GH₵${transaction.amount_paid.toFixed(2)}</span>
+                            </div>` : ''}
+                            
+                            ${transaction.change_given > 0 ? `
+                            <div class="receipt-item">
+                                <span>Change:</span>
+                                <span>GH₵${transaction.change_given.toFixed(2)}</span>
+                            </div>` : ''}
+                        </div>
+                        
+                        <div class="receipt-footer">
+                            Thank you for your business!<br>
+                            Please come again!
+                        </div>
+                    </div>
+                `;
+                
+                printableReceipt.innerHTML = receiptHtml;
+                this.showModal('receiptPreview');
+            }
+            
+            // Modal Functions
+            showModal(modalId) {
+                document.getElementById(modalId)?.classList.add('active');
+            }
+            
+            closeAllModals() {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+            
+            showAddProductModal() {
+                // Reset form
+                const form = document.getElementById('productForm');
+                if (form) form.reset();
+                
+                this.showModal('addProductModal');
+            }
+            
+            showAddWorkerModal() {
+                // Reset form
+                const form = document.getElementById('workerForm');
+                if (form) form.reset();
+                
+                this.showModal('addWorkerModal');
+            }
+            
+            showLoanRequestModal() {
+                if (!this.currentWorkerId) return;
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                if (!worker) return;
+                
+                const maxLoan = worker.total_commission * 0.5;
+                
+                // Update info alert
+                const alertElement = document.querySelector('#loanRequestModal .alert-info');
+                if (alertElement) {
+                    alertElement.innerHTML = `
+                        <i class="fas fa-info-circle icon"></i>
+                        Maximum loan amount: GH₵${maxLoan.toFixed(2)} (50% of your total commission: GH₵${worker.total_commission.toFixed(2)})
+                    `;
+                }
+                
+                // Reset form
+                const form = document.getElementById('loanRequestForm');
+                if (form) form.reset();
+                
+                // Set max loan amount
+                const loanAmountInput = document.getElementById('loanAmount');
+                if (loanAmountInput) {
+                    loanAmountInput.max = maxLoan;
+                }
+                
+                this.showModal('loanRequestModal');
+            }
+            
+            showChangePasswordModal() {
+                // Reset form
+                const form = document.getElementById('passwordChangeForm');
+                if (form) form.reset();
+                
+                this.showModal('changePasswordModal');
+            }
+            
+            // Form Submission Functions
+            saveProduct() {
+                const name = document.getElementById('productName').value.trim();
+                const category = document.getElementById('productCategory').value;
+                const price = parseFloat(document.getElementById('productPrice').value);
+                const cost = parseFloat(document.getElementById('productCost').value);
+                const stock = parseInt(document.getElementById('productStock').value);
+                const minStock = parseInt(document.getElementById('productMinStock').value) || 10;
+                const description = document.getElementById('productDescription').value.trim();
+                
+                if (!name || !price || !cost || !stock) {
+                    this.showAlert("Please fill in all required fields", "danger");
+                    return;
+                }
+                
+                // Generate product ID
+                const productId = `PROD${String(Object.keys(this.data.products).length + 1).padStart(3, '0')}`;
+                
+                // Add product
+                this.data.products[productId] = {
+                    name,
+                    category,
+                    price,
+                    cost_price: cost,
+                    stock,
+                    min_stock: minStock,
+                    description,
+                    date_added: new Date().toISOString().split('T')[0]
+                };
+                
+                // Save data
+                this.saveData();
+                
+                // Update display
+                this.renderProducts();
+                
+                // Close modal
+                this.closeAllModals();
+                
+                this.showAlert(`Product "${name}" added successfully!`, "success");
+            }
+            
+            saveWorker() {
+                const name = document.getElementById('workerName').value.trim();
+                const workerId = document.getElementById('newWorkerId').value.trim();
+                const password = document.getElementById('newWorkerPassword').value;
+                const department = document.getElementById('workerDepartment').value;
+                const commission = parseFloat(document.getElementById('workerCommission').value);
+                const phone = document.getElementById('workerPhone').value.trim();
+                
+                if (!name || !workerId || !password || !department || !commission) {
+                    this.showAlert("Please fill in all required fields", "danger");
+                    return;
+                }
+                
+                if (this.data.workers[workerId]) {
+                    this.showAlert("Worker ID already exists. Please choose a different ID.", "danger");
+                    return;
+                }
+                
+                // Add worker
+                this.data.workers[workerId] = {
+                    name,
+                    password,
+                    department,
+                    commission_rate: commission,
+                    total_commission: 0.0,
+                    loans: [],
+                    total_loan_balance: 0.0,
+                    total_borrowed: 0.0,
+                    total_repaid: 0.0,
+                    active_loans: 0,
+                    phone,
+                    date_joined: new Date().toISOString().split('T')[0]
+                };
+                
+                // Save data
+                this.saveData();
+                
+                // Update display
+                this.loadWorkersList();
+                
+                // Close modal
+                this.closeAllModals();
+                
+                this.showAlert(`Worker "${name}" added successfully!`, "success");
+            }
+            
+            submitLoanRequest() {
+                if (!this.currentWorkerId) return;
+                
+                const amount = parseFloat(document.getElementById('loanAmount').value);
+                const purpose = document.getElementById('loanPurpose').value.trim();
+                const period = document.getElementById('loanPeriod').value;
+                
+                if (!amount || !purpose || !period) {
+                    this.showAlert("Please fill in all fields", "danger");
+                    return;
+                }
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                const maxLoan = worker.total_commission * 0.5;
+                
+                if (amount > maxLoan) {
+                    this.showAlert(`Loan amount cannot exceed GH₵${maxLoan.toFixed(2)}`, "danger");
+                    return;
+                }
+                
+                // Create loan request
+                const loan = {
+                    amount,
+                    purpose,
+                    repayment_period: parseInt(period),
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'Pending',
+                    balance: amount
+                };
+                
+                // Add to worker's loans
+                if (!worker.loans) worker.loans = [];
+                worker.loans.push(loan);
+                
+                // Add to system loans for owner review
+                this.data.system_loans.push({
+                    worker_id: this.currentWorkerId,
+                    worker_name: worker.name,
+                    ...loan
+                });
+                
+                // Save data
+                this.saveData();
+                
+                // Close modal
+                this.closeAllModals();
+                
+                // Update worker loans display
+                this.loadWorkerLoans();
+                
+                this.showAlert("Loan request submitted successfully! Waiting for owner approval.", "success");
+            }
+            
+            updateWorkerPassword() {
+                if (!this.currentWorkerId) return;
+                
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    this.showAlert("Please fill in all fields", "danger");
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    this.showAlert("New passwords do not match", "danger");
+                    return;
+                }
+                
+                const worker = this.data.workers[this.currentWorkerId];
+                
+                if (worker.password !== currentPassword) {
+                    this.showAlert("Current password is incorrect", "danger");
+                    return;
+                }
+                
+                // Update password
+                worker.password = newPassword;
+                
+                // Save data
+                this.saveData();
+                
+                // Close modal
+                this.closeAllModals();
+                
+                this.showAlert("Password updated successfully!", "success");
+            }
+            
+            printReceipt() {
+                const printContent = document.getElementById('printableReceipt').innerHTML;
+                const originalContent = document.body.innerHTML;
+                
+                document.body.innerHTML = printContent;
+                window.print();
+                document.body.innerHTML = originalContent;
+                
+                // Re-initialize events
+                this.bindEvents();
+                
+                this.showAlert("Receipt printed successfully!", "success");
+            }
+            
+            emailReceipt() {
+                this.showAlert("Email feature will be implemented soon!", "info");
+            }
+            
+            // Data Management Functions
+            refreshDataDashboard() {
+                // Update counts
+                document.getElementById('tabTxCount').textContent = this.data.transactions?.length || 0;
+                document.getElementById('tabCustomerCount').textContent = Object.keys(this.data.customers || {}).length;
+                document.getElementById('tabProductCount').textContent = Object.keys(this.data.products || {}).length;
+                
+                // Calculate total revenue
+                const totalRevenue = (this.data.transactions || []).reduce((sum, tx) => sum + (tx.total_amount || 0), 0);
+                document.getElementById('tabTotalRevenue').textContent = `GH₵${totalRevenue.toFixed(2)}`;
+            }
+            
+            verifyAndExport() {
+                const password = document.getElementById('exportPassword').value;
+                
+                if (!password) {
+                    this.showAlert("Please enter owner password to export data!", "danger");
+                    return;
+                }
+                
+                if (password !== this.data.owner_password) {
+                    this.showAlert("Incorrect password!", "danger");
+                    document.getElementById('exportPassword').classList.add('shake');
+                    setTimeout(() => {
+                        document.getElementById('exportPassword').classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+                
+                this.exportData();
+                document.getElementById('exportPassword').value = '';
+            }
+            
+            verifyAndImport() {
+                const password = document.getElementById('exportPassword').value;
+                
+                if (!password) {
+                    this.showAlert("Please enter owner password to import data!", "danger");
+                    return;
+                }
+                
+                if (password !== this.data.owner_password) {
+                    this.showAlert("Incorrect password!", "danger");
+                    document.getElementById('exportPassword').classList.add('shake');
+                    setTimeout(() => {
+                        document.getElementById('exportPassword').classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+                
+                this.importData();
+                document.getElementById('exportPassword').value = '';
+            }
+            
+            verifyAndClearData() {
+                const password = document.getElementById('exportPassword').value;
+                
+                if (!password) {
+                    this.showAlert("Please enter owner password to clear data!", "danger");
+                    return;
+                }
+                
+                if (password !== this.data.owner_password) {
+                    this.showAlert("Incorrect password!", "danger");
+                    document.getElementById('exportPassword').classList.add('shake');
+                    setTimeout(() => {
+                        document.getElementById('exportPassword').classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+                
+                this.clearData();
+                document.getElementById('exportPassword').value = '';
+            }
+            
+            exportData() {
+                try {
+                    const exportData = {
+                        salonData: this.data,
+                        salonInfo: this.salonInfo,
+                        exportDate: new Date().toISOString(),
+                        version: "2.0"
+                    };
+                    
+                    this.salonInfo.last_backup = new Date().toISOString();
+                    this.saveData();
+                    
+                    const dataStr = JSON.stringify(exportData, null, 2);
+                    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                    
+                    const url = URL.createObjectURL(dataBlob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `salon-backup-${new Date().toISOString().split('T')[0]}.json`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    
+                    this.showAlert("Data exported successfully! Backup date updated.", "success");
+                    this.refreshDataDashboard();
+                } catch (error) {
+                    this.showAlert("Error exporting data: " + error.message, "danger");
+                }
+            }
+            
+            importData() {
+                if (!confirm("⚠️ WARNING: This will replace ALL current data. Are you sure you want to continue?")) {
+                    return;
+                }
+                
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        try {
+                            const importedData = JSON.parse(event.target.result);
+                            
+                            if (!importedData.salonData) {
+                                throw new Error("Invalid backup file format");
+                            }
+                            
+                            localStorage.setItem('salonData', JSON.stringify(importedData.salonData));
+                            localStorage.setItem('salonSettings', JSON.stringify(importedData.salonInfo || {}));
+                            
+                            this.showAlert("Data imported successfully! Page will reload in 2 seconds.", "success");
+                            setTimeout(() => {
+                                location.reload();
+                            }, 2000);
+                            
+                        } catch (error) {
+                            this.showAlert("Error importing data: " + error.message, "danger");
+                        }
+                    };
+                    
+                    reader.onerror = () => {
+                        this.showAlert("Error reading file", "danger");
+                    };
+                    
+                    reader.readAsText(file);
+                };
+                
+                input.click();
+            }
+            
+            clearData() {
+                if (!confirm("⚠️ DANGER: This will DELETE ALL DATA permanently! This cannot be undone!")) {
+                    return;
+                }
+                
+                if (!confirm("Are you ABSOLUTELY sure? Type 'YES' to confirm:")) {
+                    const confirmText = prompt("Type 'YES' to confirm deletion:");
+                    if (confirmText !== 'YES') {
+                        this.showAlert("Data deletion cancelled", "info");
+                        return;
+                    }
+                }
+                
+                localStorage.removeItem('salonData');
+                localStorage.removeItem('salonSettings');
+                localStorage.removeItem('salon_session_token');
+                localStorage.removeItem('salon_session_expiry');
+                
+                this.showAlert("All data cleared successfully! Page will reload in 2 seconds.", "success");
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            }
+            
+            // System Settings
+            saveSystemSettings() {
+                const salonName = document.getElementById('salonName').value.trim();
+                const salonAddress = document.getElementById('salonAddress').value.trim();
+                
+                if (!salonName || !salonAddress) {
+                    this.showAlert("Please enter salon name and address!", "danger");
+                    return;
+                }
+                
+                this.data.settings.salon_name = salonName;
+                this.data.settings.salon_address = salonAddress;
+                
+                this.saveData();
+                this.updateHeaderInfo();
+                this.showAlert("System settings saved successfully!", "success");
+            }
+            
+            changeOwnerPassword() {
+                const newPassword = document.getElementById('newOwnerPassword').value;
+                
+                if (!newPassword) {
+                    this.showAlert("Please enter a new password!", "danger");
+                    return;
+                }
+                
+                if (newPassword.length < 4) {
+                    this.showAlert("Password must be at least 4 characters!", "danger");
+                    return;
+                }
+                
+                this.data.owner_password = newPassword;
+                this.saveData();
+                document.getElementById('newOwnerPassword').value = '';
+                this.showAlert("Owner password changed successfully!", "success");
+            }
+            
+            saveEmailConfig() {
+                this.salonInfo.email_sender = document.getElementById('senderEmail').value.trim();
+                this.salonInfo.email_password = document.getElementById('emailPassword').value.trim();
+                this.salonInfo.email_recipients = document.getElementById('recipientEmails').value
+                    .split(',')
+                    .map(email => email.trim())
+                    .filter(email => email);
+                
+                this.saveData();
+                this.showAlert("Email configuration saved successfully!", "success");
+            }
+            
+            // Customer Management
+            loadCustomers(searchTerm = '') {
+                const customersList = document.getElementById('customersList');
+                let customers = Object.entries(this.data.customers);
+                
+                if (searchTerm) {
+                    searchTerm = searchTerm.toLowerCase();
+                    customers = customers.filter(([contact, info]) => 
+                        contact.toLowerCase().includes(searchTerm) || 
+                        info.name?.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                let html = '';
+                
+                if (customers.length === 0) {
+                    html = '<div class="alert alert-info">No customers found.</div>';
+                } else {
+                    html = `<div class="alert alert-success">Found ${customers.length} customer(s):</div>`;
+                    
+                    customers.forEach(([contact, info]) => {
+                        html += `
+                            <div class="alert alert-secondary mb-2">
+                                <strong>${info.name || 'Unknown'}</strong><br>
+                                Contact: ${contact}<br>
+                                Visits: ${info.visits || 0}<br>
+                                Total Spent: GH₵${(info.total_spent || 0).toFixed(2)}<br>
+                                Last Visit: ${info.last_visit || 'Never'}
+                            </div>
+                        `;
+                    });
+                }
+                
+                if (customersList) {
+                    customersList.innerHTML = html;
+                }
+            }
+            
+            searchCustomer(searchTerm) {
+                this.loadCustomers(searchTerm);
+            }
+            
+            // Worker Management
+            loadWorkersList() {
+                const workersList = document.getElementById('workersList');
+                if (!workersList) return;
+                
+                let html = '';
+                
+                Object.entries(this.data.workers).forEach(([id, worker]) => {
+                    html += `
+                        <div class="alert alert-info mb-2">
+                            <strong>${worker.name} (ID: ${id})</strong><br>
+                            Department: ${worker.department}<br>
+                            Commission Rate: ${worker.commission_rate}%<br>
+                            Total Commission: GH₵${worker.total_commission.toFixed(2)}<br>
+                            Phone: ${worker.phone || 'N/A'}<br>
+                            Joined: ${worker.date_joined || 'N/A'}
+                        </div>
+                    `;
+                });
+                
+                workersList.innerHTML = html;
+            }
+            
+            // Reports
+            generateDailyReport() {
+                const today = new Date().toISOString().split('T')[0];
+                const todayTransactions = this.data.transactions.filter(t => t.date === today);
+                
+                let html = '';
+                
+                if (todayTransactions.length === 0) {
+                    html = '<div class="alert alert-info">No transactions today.</div>';
+                } else {
+                    const totalAmount = todayTransactions.reduce((sum, t) => sum + (t.total_amount || 0), 0);
+                    
+                    html = `
+                        <div class="alert alert-success">
+                            <strong>Today's Summary (${today}):</strong><br>
+                            Total Transactions: ${todayTransactions.length}<br>
+                            Total Amount: GH₵${totalAmount.toFixed(2)}<br>
+                            <br>
+                            <strong>By Payment Method:</strong><br>
+                            ${this.getPaymentMethodSummary(todayTransactions)}
+                        </div>
+                    `;
+                }
+                
+                const dailyReportContent = document.getElementById('dailyReportContent');
+                if (dailyReportContent) {
+                    dailyReportContent.innerHTML = html;
+                }
+            }
+            
+            getPaymentMethodSummary(transactions) {
+                const summary = {};
+                transactions.forEach(t => {
+                    const method = t.payment_method || 'Cash';
+                    summary[method] = (summary[method] || 0) + 1;
+                });
+                
+                return Object.entries(summary).map(([method, count]) => 
+                    `${method}: ${count} transaction(s)`
+                ).join('<br>');
+            }
+            
+            // Transactions
+            loadTransactionsTable() {
+                const tbody = document.getElementById('transactionsBody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                // Show last 20 transactions
+                const lastTransactions = [...this.data.transactions].reverse().slice(0, 20);
+                
+                lastTransactions.forEach(transaction => {
+                    const row = `
+                        <tr>
+                            <td>${transaction.date || 'N/A'}</td>
+                            <td>${transaction.receipt_no || 'N/A'}</td>
+                            <td>${transaction.customer_name || 'N/A'}</td>
+                            <td>GH₵${(transaction.total_amount || 0).toFixed(2)}</td>
+                            <td>${transaction.worker_name || 'Owner'}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            }
+            
+            // Loans
+            loadPendingLoans() {
+                const pendingLoansList = document.getElementById('pendingLoansList');
+                if (!pendingLoansList) return;
+                
+                const pendingLoans = this.data.system_loans.filter(loan => loan.status === 'Pending');
+                
+                let html = '';
+                
+                if (pendingLoans.length === 0) {
+                    html = '<div class="alert alert-info">No pending loans.</div>';
+                } else {
+                    html = `<div class="alert alert-warning">${pendingLoans.length} pending loan(s):</div>`;
+                    
+                    pendingLoans.forEach((loan, index) => {
+                        html += `
+                            <div class="alert alert-info mb-2">
+                                <strong>Loan Request #${index + 1}</strong><br>
+                                Worker: ${loan.worker_name} (${loan.worker_id})<br>
+                                Amount: GH₵${loan.amount.toFixed(2)}<br>
+                                Purpose: ${loan.purpose}<br>
+                                Date: ${loan.date}<br>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button onclick="salonSystem.approveLoan(${index})" class="btn btn-success btn-sm">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button onclick="salonSystem.rejectLoan(${index})" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                pendingLoansList.innerHTML = html;
+            }
+            
+            approveLoan(index) {
+                const loan = this.data.system_loans[index];
+                if (!loan) return;
+                
+                // Update loan status
+                loan.status = 'Approved';
+                
+                // Update worker's loan record
+                const worker = this.data.workers[loan.worker_id];
+                if (worker && worker.loans) {
+                    const workerLoan = worker.loans.find(l => 
+                        l.amount === loan.amount && 
+                        l.purpose === loan.purpose && 
+                        l.date === loan.date
+                    );
+                    
+                    if (workerLoan) {
+                        workerLoan.status = 'Approved';
+                        worker.total_loan_balance = (worker.total_loan_balance || 0) + loan.amount;
+                        worker.total_borrowed = (worker.total_borrowed || 0) + loan.amount;
+                        worker.active_loans = (worker.active_loans || 0) + 1;
+                    }
+                }
+                
+                this.saveData();
+                this.loadPendingLoans();
+                this.showAlert("Loan approved successfully!", "success");
+            }
+            
+            rejectLoan(index) {
+                const loan = this.data.system_loans[index];
+                if (!loan) return;
+                
+                // Update loan status
+                loan.status = 'Rejected';
+                
+                // Update worker's loan record
+                const worker = this.data.workers[loan.worker_id];
+                if (worker && worker.loans) {
+                    const workerLoan = worker.loans.find(l => 
+                        l.amount === loan.amount && 
+                        l.purpose === loan.purpose && 
+                        l.date === loan.date
+                    );
+                    
+                    if (workerLoan) {
+                        workerLoan.status = 'Rejected';
+                    }
+                }
+                
+                this.saveData();
+                this.loadPendingLoans();
+                this.showAlert("Loan rejected successfully!", "success");
+            }
+            
+            // Utility Functions
+            showAlert(message, type = 'info') {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} mb-3 fade-in`;
+                alertDiv.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                                      type === 'warning' ? 'exclamation-triangle' : 
+                                      type === 'danger' ? 'times-circle' : 'info-circle'} icon"></i>
+                    ${message}
+                `;
+                
+                const container = document.querySelector('.container');
+                if (container) {
+                    container.insertBefore(alertDiv, container.firstChild);
+                    
+                    setTimeout(() => {
+                        alertDiv.style.opacity = '0';
+                        alertDiv.style.transition = 'opacity 0.5s';
+                        setTimeout(() => {
+                            if (alertDiv.parentNode) {
+                                alertDiv.parentNode.removeChild(alertDiv);
+                            }
+                        }, 500);
+                    }, 5000);
+                }
+            }
+        }
+
+        // Initialize the system when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            window.tokenAuth = new TokenAuth();
+        });
+    </script>
+</body>
+</html>
